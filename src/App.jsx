@@ -11,28 +11,37 @@ function App() {
       id: 1,
       title: "Portfolio Website",
       description: "Built using React and CSS",
-      image: "https://via.placeholder.com/300"
+      image:
+        "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
+      link: "https://github.com/Collins-Masira/portfolio.git"
     },
     {
       id: 2,
       title: "E-commerce App",
       description: "Online shopping application",
-      image: "https://via.placeholder.com/300"
+      image:
+        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d",
+      link: "https://example.com"
     }
   ]);
 
   const [searchTerm, setSearchTerm] = useState("");
 
-  const addProject = (project) => {
-    setProjects([...projects, project]);
-  };
+  function addProject(project) {
+    const newProject = {
+      ...project,
+      id: Date.now()
+    };
+
+    setProjects([...projects, newProject]);
+  }
 
   const filteredProjects = projects.filter((project) =>
     project.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
-    <div>
+    <div className="app">
       <Header />
 
       <SearchBar
@@ -40,9 +49,9 @@ function App() {
         setSearchTerm={setSearchTerm}
       />
 
-      <ProjectList projects={filteredProjects} />
-
       <ProjectForm addProject={addProject} />
+
+      <ProjectList projects={filteredProjects} />
 
       <Footer />
     </div>

@@ -1,9 +1,28 @@
 function ProjectCard({ project }) {
+  const { title, description, image, link } = project;
+
+  function handleViewProject() {
+    if (link) {
+      window.open(link, "_blank");
+    }
+  }
+
   return (
     <div className="card">
-      <img src={project.image} alt={project.title} />
-      <h3>{project.title}</h3>
-      <p>{project.description}</p>
+      <img
+        src={image}
+        alt={title}
+        className="project-image"
+        onClick={handleViewProject}
+        style={{ cursor: "pointer" }}
+      />
+
+      <h3>{title}</h3>
+      <p>{description}</p>
+
+      <button className="view-btn" onClick={handleViewProject}>
+        View Project
+      </button>
     </div>
   );
 }
